@@ -4,7 +4,8 @@ import base64
 
 app = Flask(__name__)
 
-FLAG = "vault{FOSSUNITED}"
+REAL_FLAG = "vault{FOSSUNITED}"
+FAKE_FLAG = "vault{THIS_IS_NOT_THE_REAL_FLAG}"
 
 @app.route("/", methods=["GET", "POST"])
 def index():
@@ -14,21 +15,20 @@ def index():
     if request.method == "POST":
         user_input = request.form.get("text", "")
 
-        # Step 1 — Hash the flag
-        hashed = hashlib.sha256(FLAG.encode()).digest()
-
-        # Step 2 — Base64 encode the hash
+        # REAL secret generation
+        hashed = hashlib.sha256(REAL_FLAG.encode()).digest()
         b64_flag = base64.b64encode(hashed).decode()
 
         message = f"Command '{user_input}' executed."
 
-        # Fake/decoy value shown on page
+        # Partial decoy shown on page
         fake_value = b64_flag[:20] + "..."
 
         response = make_response(
             render_template("index.html",
                             message=message,
-                            fake_value=fake_value)
+                            fake_value=fake_value,
+                            fake_flag=FAKE_FLAG)
         )
 
         # 🔥 REAL answer ONLY in cookie
@@ -38,7 +38,8 @@ def index():
 
     return render_template("index.html",
                            message=message,
-                           fake_value=fake_value)
+                           fake_value=fake_value,
+                           fake_flag=FAKE_FLAG)
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0")
