@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Animus Console</title>
+    <style>
+        body {
+            background: #0b0f14;
+            color: #00ff9c;
+            font-family: monospace;
+            text-align: center;
+            padding-top: 80px;
+        }
+        .box {
+            border: 1px solid #00ff9c;
+            padding: 20px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+<h1>🧠 ANIMUS TERMINAL</h1>
+
+<p>Enter synchronization command:</p>
+
+<form method="POST">
+    <input name="text" placeholder="Enter command..." required>
+    <br><br>
+    <button type="submit">EXECUTE</button>
+</form>
+
+{% if message %}
+<p>{{ message }}</p>
+{% endif %}
+
+{% if fake_value %}
+<p>Memory checksum: {{ fake_value }}</p>
+<p>Backup checksum: {{ fake_value }}</p>
+<p>Mirror checksum: {{ fake_value }}</p>
+{% endif %}
+
+</div>
+
+</body>
+</html>
